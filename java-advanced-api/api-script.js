@@ -1,4 +1,4 @@
-//Consting
+//Consts
 const pokemonContainer = document.getElementById("pokemon-grid");
 const searchInput = document.getElementById("pokemon-search");
 const searchForm = document.querySelector("form");
@@ -15,6 +15,7 @@ const fetchPokemon = async (url) => {
   //await promise: "kom tilbake når du har den tingen eg vil ha"
   const response = await fetch(url);
 
+  //Error message
   if (!response.ok) {
     throw new Error("Could not fetch Pokemon!");
   }
@@ -23,21 +24,22 @@ const fetchPokemon = async (url) => {
   return data;
 };
 
-// GET ONE POKEMON
+// Get 1 Pokemon
 const getPokemon = async (nameOrId) => {
   try {
-    // First endpoint: Pokemon information
+    //Pokemon information
     const pokemon = await fetchPokemon(
       `${pokemonLink}/pokemon/${encodeURIComponent(nameOrId)}`,
     );
 
-    // Second endpoint: Pokemon species information
+    //Pokemon species information
     const species = await fetchPokemon(pokemon.species.url);
 
     return {
       ...pokemon,
       speciesData: species,
     };
+    //Error message
   } catch (error) {
     console.error(error);
     throw error;
@@ -69,7 +71,7 @@ const randomPokemon = async () => {
   }
 };
 
-// Get 9 random Pokemon when button is clicked
+// Get 9 random Pokemon when the button is clicked
 randomButton.addEventListener("click", () => {
   randomPokemon();
 });
@@ -79,21 +81,29 @@ const renderPokemon = () => {
   pokemonContainer.innerHTML = "";
 
   // Loop through all Pokemon
-  pokemonList.forEach((pokemon, index) => {
+  pokemonList.forEach((pokemon) => {
     const card = document.createElement("div");
     card.classList.add("pokemon-card");
 
     const image = pokemon.sprites.front_default;
-    let isFront = true;
 
     const types = pokemon.types
-      .map(type => type.type.name)
-      .join(", ");
+      .map((type) => {
+        const typeName = type.type.name;
 
-    const genus = pokemon.speciesData.genera.find(
-      genus => genus.language.name === "en"
-    )?.genus || "Unknown";
+        return `
+      <span class="pokemon-type type-${typeName}">
+        ${typeName}
+      </span>
+    `;
+      })
+      .join("");
 
+    const genus =
+      pokemon.speciesData.genera.find((genus) => genus.language.name === "en")
+        ?.genus || "Unknown";
+
+    //Displays image, name, pokedex number and classification of each Pokemon
     card.innerHTML = `
       <img
         class="pokemon-image"
@@ -105,12 +115,14 @@ const renderPokemon = () => {
 
       <h3>${pokemon.name}</h3>
 
-      <p>#${pokemon.id}</p>
+      <h3>#${pokemon.id}</h3>
 
-      <p>Type: ${types}</p>
+     <div class="pokemon-types">
+  <h3>Type:</h3>
+  ${types}
+</div>
 
       <p>${genus}</p>
-
       <div class="pokemon-buttons">
         <button type="button" data-action="direction">
           Change Direction
@@ -142,14 +154,12 @@ searchForm.addEventListener("submit", async (event) => {
     pokemonList = [pokemon];
 
     renderPokemon();
-
   } catch (error) {
-    pokemonContainer.innerHTML =
-      "<p>Pokemon not found. Try another name!</p>";
+    pokemonContainer.innerHTML = "<p>Pokemon not found. Try another name!</p>";
   }
 });
 
-// CHANGE FRONT/BACK AND SHINY/DEFAULT
+// Change Direction & Change Sprite (Default/Shiny) Buttons
 pokemonContainer.addEventListener("click", (event) => {
   const button = event.target.closest("button");
 
@@ -196,8 +206,3 @@ pokemonContainer.addEventListener("click", (event) => {
 
 // START THE WEBSITE
 randomPokemon();
-
-
-
-
-

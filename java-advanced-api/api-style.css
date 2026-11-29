@@ -5,15 +5,32 @@
   --border-color: #d41414;
   --background-color: #2d2f37;
 
-  --type-grass-color: rgb(38, 163, 38);
-  --type-water-color: rgb(4, 96, 255);
-  --type-fire-color: #ff6f01;
-  --type-fairy-color: #f471f4;
-  --type-flying-color: #71a0f7;
-  --type-dark-color: #1e222c;
-
+  /* The Defaults */
   --default-white-color: #ffffff;
   --default-black-color: #000000;
+
+  /* The 18 types */
+  --type-grass-color: #26a326;
+  --type-water-color: #0460ff;
+  --type-fire-color: #ff6f01;
+  --type-electric-color: #ca9f05;
+
+  --type-fairy-color: #e55ae5;
+  --type-flying-color: #71a0f7;
+  --type-dark-color: #1e222c;
+  --type-ghost-color: #800080;
+
+  --type-fighting-color: #a52a2a;
+  --type-bug-color: #808000;
+  --type-dragon-color: #2e1bab;
+  --type-psychic-color: #d83772;
+
+  --type-ice-color: #7bafde;
+  --type-poison-color: #a974ff;
+  --type-rock-color: #87601d;
+  --type-ground-color: #ddaf51;
+  --type-steel-color: #696969;
+  --type-normal-color: #989797;
 }
 
 /* Font Styling */
@@ -89,7 +106,7 @@ input {
   border-radius: 5px;
   border-color: var(--border-color);
   box-shadow: 4px 4px var(--default-black-color);
-   cursor: pointer;
+  cursor: pointer;
 }
 
 #search-input {
@@ -99,34 +116,13 @@ input {
   gap: 20px;
 }
 
-/* Buttons Styling */
+/* Pokemon Display (Grid, Buttons, Img, Info) */
 #pkm-buttons {
   display: flex;
   flex-direction: row;
   gap: 10px;
 }
 
-#direction-btn {
-  background-color: var(--secondary-color);
-  color: var(--default-white-color);
-  border-radius: 5px;
-   border-color: var(--border-color);
-  font-family: Arial, Helvetica, sans-serif;
-  padding: 8px;
-  box-shadow: 4px 4px var(--default-black-color);
-}
-
-#shiny-btn {
-  background-color: var(--secondary-color);
-  color: var(--default-white-color);
-  border-radius: 5px;
-   border-color: var(--border-color);
-  font-family: Arial, Helvetica, sans-serif;
-  padding: 8px;
-  box-shadow: 4px 4px var(--default-black-color);
-}
-
-/* Pokemon Grid */
 #pokemon-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -151,9 +147,9 @@ input {
   width: 140px;
   height: 140px;
   object-fit: contain;
-  background-color: var(--background-color);
+  background-color: var(--default-white-color);
   border-radius: 20%;
-  border: 2px solid var(--default-white-color);
+  border: 2px solid var(--default-black-color);
 }
 
 .pokemon-card h3 {
@@ -173,15 +169,17 @@ input {
   color: white;
   padding: 8px;
   border-radius: 5px;
+  box-shadow: 2px 2px var(--default-black-color);
   cursor: pointer;
 }
 
 #nine-random {
   background-color: var(--secondary-color);
   color: var(--default-white-color);
+  border-radius: 5px;
   border-color: var(--border-color);
-   box-shadow: 4px 4px var(--default-black-color);
-   cursor: pointer;
+  box-shadow: 4px 4px var(--default-black-color);
+  cursor: pointer;
 }
 
 @media (max-width: 700px) {
@@ -194,4 +192,176 @@ input {
   #pokemon-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Type Styling */
+.pokemon-types {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 18 Types Styling */
+.type-grass {
+  background-color: var(--type-grass-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-water {
+  background-color: var(--type-water-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-fire {
+  background-color: var(--type-fire-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-fairy {
+  background-color: var(--type-fairy-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-flying {
+  background-color: var(--type-flying-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-dark {
+  background-color: var(--type-dark-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-normal {
+  background-color: var(--type-normal-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-electric {
+  background-color: var(--type-electric-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-ice {
+  background-color: var(--type-ice-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-fighting {
+  background-color: var(--type-fighting-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-poison {
+  background-color: var(--type-poison-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-ground {
+  background-color: var(--type-ground-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-rock {
+  background-color: var(--type-rock-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-bug {
+  background-color: var(--type-bug-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-ghost {
+  background-color: var(--type-ghost-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-steel {
+  background-color: var(--type-steel-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-dragon {
+  background-color: var(--type-dragon-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.type-psychic {
+  background-color: var(--type-psychic-color);
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid var(--default-black-color);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
 }
