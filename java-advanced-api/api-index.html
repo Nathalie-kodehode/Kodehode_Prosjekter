@@ -14,24 +14,15 @@
     </header>
     <main>
       <form>
+        <!-- Search -->
         <section id="search-input">
-          <input type="text" placeholder="Example: Pikachu..." />
+          <input type="text" id="pokemon-search" placeholder="Example: Pikachu..." />
           <button type="submit" id="search-button"><h3>Search</h3></button>
+          <button type="button" id="nine-random"><h3>Get 9 Pokemon</h3></button>
         </section>
         <section id="display-pokemon">
-          <div id="pokemon-img"></div>
-          <div id="pkm-buttons">
-            <button id="direction-btn">Change Direction</button>
-            <button id="shiny-btn">View Shiny/Default</button>
-          </div>
-          <div id="pokemon-id"></div>
-          <div id="pokemon-name">
-            <div><h4>Name:</h4></div>
-          </div>
-          <div id="pokemon-types">
-            <div><h4>Type:</h4></div>
-          </div>
-        </section>
+          <div id="pokemon-grid"></div>
+          </section>
       </form>
     </main>
   </body>

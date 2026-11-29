@@ -38,11 +38,15 @@ h3 {
 h4 {
   font-family: Georgia, "Times New Roman", Times, serif;
   font-size: 18px;
-  background-color: var(--primary-color);
+  background-color: var(--secondary-color);
   padding: 10px;
   border-radius: 10px;
   border: 2px solid var(--default-black-color);
   color: var(--default-white-color);
+}
+
+p {
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 /* Page Styling */
@@ -54,7 +58,6 @@ body {
   background-color: var(--background-color);
   padding: 30px 100px;
   gap: 60px;
-  border: 2px solid blue;
 }
 
 header {
@@ -65,12 +68,12 @@ header {
   height: 120px;
   width: stretch;
   padding: 20px;
-  border: 2px solid red;
 }
 
 /* Search Input & Search Button */
 input {
   background-color: var(--default-white-color);
+  border: 2px solid var(--default-black-color);
   border-radius: 5px;
   padding: 10px;
   height: stretch;
@@ -86,6 +89,7 @@ input {
   border-radius: 5px;
   border-color: var(--border-color);
   box-shadow: 4px 4px var(--default-black-color);
+   cursor: pointer;
 }
 
 #search-input {
@@ -93,7 +97,6 @@ input {
   padding: 15px;
   justify-content: space-between;
   gap: 20px;
-  border: 2px solid red;
 }
 
 /* Buttons Styling */
@@ -123,12 +126,72 @@ input {
   box-shadow: 4px 4px var(--default-black-color);
 }
 
-/* 9 Pokemon Display (GRID?) */
-#display-pokemon {
+/* Pokemon Grid */
+#pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  width: 100%;
+  padding: 20px;
+}
+
+.pokemon-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
-  gap: 30px;
-  border: 2px solid red;
+  background-color: var(--primary-color);
+  border: 2px solid var(--default-black-color);
+  border-radius: 15px;
+  padding: 20px;
+  color: white;
+  gap: 10px;
+}
+
+.pokemon-image {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  background-color: var(--background-color);
+  border-radius: 20%;
+  border: 2px solid var(--default-white-color);
+}
+
+.pokemon-card h3 {
+  text-transform: capitalize;
+  color: white;
+}
+
+.pokemon-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pokemon-buttons button {
+  background-color: var(--secondary-color);
+  border-color: var(--border-color);
+  color: white;
+  padding: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#nine-random {
+  background-color: var(--secondary-color);
+  color: var(--default-white-color);
+  border-color: var(--border-color);
+   box-shadow: 4px 4px var(--default-black-color);
+   cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  #pokemon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  #pokemon-grid {
+    grid-template-columns: 1fr;
+  }
 }
