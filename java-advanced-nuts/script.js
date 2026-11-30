@@ -21,6 +21,7 @@ function isPalindrome(word) {
 console.log(word[2]) 
 }
 
+
 console.log(isBefore("A", "B")); //TRUE
 console.log(isBefore("a", "B")); //er IKKJE kodet for forskjell mellom store og små bokstaver
 console.log(isBefore("M", "N"));
