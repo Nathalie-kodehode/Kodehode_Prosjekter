@@ -39,4 +39,3 @@ console.log(greeting("Duwain"))
 //kan han please la meg vere i fred
 
 //går igjennom meir Vite denne veka
-//
