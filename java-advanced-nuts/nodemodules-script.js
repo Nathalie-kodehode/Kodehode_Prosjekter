@@ -37,3 +37,6 @@ console.log(greeting("Duwain"))
 
 //flott, no fekk eg ikkje med ein drit ang vite fordi marius MÅTTE kuke med den jævla terminalen LUCKY ME
 //kan han please la meg vere i fred
+
+//går igjennom meir Vite denne veka
+//
