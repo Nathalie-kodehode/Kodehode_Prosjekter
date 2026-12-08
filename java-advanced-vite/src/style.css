@@ -1,6 +1,6 @@
 :root {
   --primary-color: ;
-  
+
 }
 
 * {
@@ -10,10 +10,22 @@
 }
 
 body {
+  background-color: olive;
+  flex-direction: column;
+}
+
+header {
   display: flex;
   justify-content: center;
-  background-color: olive;
   align-items: center;
+  gap: 10px;
+}
+
+weatherInfo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 
 h1 {
@@ -31,9 +43,11 @@ h2 {
 h3 {
   color: black;
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  border: 2px solid red;
 }
 
 h4 {
   color: black;
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  border: 2px solid red;
 }
