@@ -1,5 +1,6 @@
 //The Imports
 import './style.css';
+//axios: gjer api henting lettare, færre linjer med kode
 import axios from 'axios';
 
 //The API (examples)
@@ -8,6 +9,7 @@ import axios from 'axios';
 // const response = await axios.get(APIURL)
 // console.log(response.data)
 
+//kanskje bruke miku infoen til dette under? (link data)
 const BaseUrl = "https://api.openweathermap.org/data/2.5/weather"
 export async function getWeatherAPI(query, lang) {
   const response = await axios.get(BaseUrl, {
