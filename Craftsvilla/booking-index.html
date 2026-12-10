@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="craft-images/craftsvilla-logo.svg" />
+    <link rel="stylesheet" href="booking-style.css" />
+    <title>Booking</title>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <section class="header">
+        <!-- Logo -->
+        <section class="logo">
+          <button class="logo-button">
+            <a href="landing-index.html">
+              <img
+                src="craft-images/craftsvilla-logo.svg"
+                alt="the logo for craftsvilla"
+              />
+            </a>
+          </button>
+        </section>
+
+        <!-- Searchbar & Buttons -->
+        <section class="header-box">
+          <div class="searchbar h3-search">
+            <img src="craft-images/searchbar.svg" alt="magnifying glass" />
+            <h3>Search...</h3>
+          </div>
+
+          <!-- Sign Up -->
+          <div>
+            <button class="header-button">
+              <img src="craft-images/login.svg" alt="icon for signup" />
+              <a href="./signup.index.html">
+                <h3 class="h3-button">Sign Up</h3>
+              </a>
+            </button>
+          </div>
+
+          <!-- Community -->
+          <div>
+            <button class="header-button">
+              <img src="craft-images/community.svg" alt="icon for community" />
+              <a href="./community-index.html">
+                <h3 class="h3-button">Community</h3>
+              </a>
+            </button>
+          </div>
+
+          <!-- Feedback -->
+          <div>
+            <button class="header-button">
+              <img src="craft-images/feedback.svg" alt="icon for feedback" />
+              <a href="./feedback-index.html">
+                <h3 class="h3-button">Feedback</h3>
+              </a>
+            </button>
+          </div>
+
+          <!-- Gallery -->
+          <div>
+            <button class="header-button">
+              <img src="craft-images/feedback.svg" alt="icon for gallery" />
+              <a href="./gallery-index.html">
+                <h3 class="h3-button">Gallery</h3>
+              </a>
+            </button>
+          </div>
+          <!-- Booking -->
+          <div>
+            <button class="header-button">
+              <img src="craft-images/feedback.svg" alt="icon for gallery" />
+              <a href="./booking-index.html">
+                <h3 class="h3-button">Booking</h3>
+              </a>
+            </button>
+          </div>
+        </section>
+      </section>
+    </header>
+
+    <main>
+      <!-- BOOKING FORM -->
+      <section class="booking-form">
+        <form action="#" method="get">
+          <!-- Title and subtitle -->
+          <section class="form-head">
+            <h2 class="h2-orange">Book a Creative Workshop!</h2>
+
+            <p class="p-form">
+              Ready to explore your creativity? Book a workshop, learn something
+              new and meet other creative people!
+            </p>
+          </section>
+
+          <!-- Choose workshop -->
+          <section class="booking-field">
+            <div class="booking-div">
+              <label for="workshop">Choose a Workshop</label>
+
+              <select id="workshop" name="workshop" required>
+                <option value="">Select a workshop...</option>
+                <option value="painting">Painting Workshop</option>
+                <option value="drawing">Drawing Workshop</option>
+                <option value="crochet">Crochet Workshop</option>
+                <option value="knitting">Knitting Workshop</option>
+                <option value="pottery">Pottery Workshop</option>
+                <option value="digital">Digital Art Workshop</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- First name and Last name -->
+          <section class="booking-field multi-input">
+            <div class="booking-div">
+              <label for="firstname">First Name</label>
+              <input
+                type="text"
+                id="firstname"
+                name="firstname"
+                placeholder="Text here..."
+                required
+              />
+            </div>
+
+            <div class="booking-div">
+              <label for="lastname">Last Name</label>
+              <input
+                type="text"
+                id="lastname"
+                name="lastname"
+                placeholder="Text here..."
+                required
+              />
+            </div>
+          </section>
+
+          <!-- Email -->
+          <section class="booking-field">
+            <div class="booking-div">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Text here..."
+                required
+              />
+            </div>
+          </section>
+
+          <!-- Phone -->
+          <section class="booking-field">
+            <div class="booking-div">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="1234..."
+                required
+              />
+            </div>
+          </section>
+
+          <!-- Date and Time -->
+          <section class="booking-field multi-input">
+            <div class="booking-div">
+              <label for="date">Choose a Date</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+
+            <div class="booking-div">
+              <label for="time">Choose a Time</label>
+              <select id="time" name="time" required>
+                <option value="">Select a time...</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- Number of participants -->
+          <section class="booking-field">
+            <div class="booking-div">
+              <label for="participants">Number of Participants</label>
+
+              <select id="participants" name="participants" required>
+                <option value="">Choose number...</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+                <option value="5">5 People</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- Additional information -->
+          <section class="booking-field">
+            <div class="booking-div">
+              <label for="message">Additional Information</label>
+
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Any questions or special requests?"
+              ></textarea>
+            </div>
+          </section>
+
+          <!-- Terms and Conditions -->
+          <section class="terms-section">
+            <h3 class="h3-orange">Terms & Conditions</h3>
+
+            <div class="interest-row">
+              <label for="terms" class="terms-label">
+                I accept CRAFTSVILLA's terms and conditions.
+              </label>
+
+              <input type="checkbox" id="terms" name="terms" required />
+            </div>
+          </section>
+
+          <!-- Submit Button -->
+          <section class="booking-submit">
+            <button type="submit" class="terms-button">
+              <h3 class="submit">Book Now!</h3>
+            </button>
+          </section>
+        </form>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <section class="footer footer-text">
+        <div><h4>About Us</h4></div>
+        <div><h4>Projects</h4></div>
+        <div><h4>Contact Us</h4></div>
+        <div><h4>Terms & Conditions</h4></div>
+      </section>
+    </footer>
+  </body>
+</html>

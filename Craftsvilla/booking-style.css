@@ -1,0 +1,375 @@
+/* COLOURS */
+:root {
+  --darkgreen-color: #343934;
+  --green-color: #738875;
+  --orange-color: #db995a;
+  --yellow-color: #f8f0e0;
+  --red-color: #c5283d;
+  --white-color: #ffffff;
+  --black-color: #000000;
+  --check-color: #4fff4f;
+}
+
+/* CSS RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* FONT STYLING */
+h2 {
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+  color: var(--red-color);
+  font-weight: bolder;
+  font-size: 40px;
+}
+
+.h2-orange {
+  color: var(--orange-color);
+}
+
+h3,
+h4,
+p,
+label {
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+}
+
+.h3-button {
+  color: var(--white-color);
+  font-weight: lighter;
+  font-size: 18px;
+}
+
+.h3-search {
+ font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+  color: var(--black-color);
+  font-weight: lighter;
+  font-size: 16px;
+}
+
+.h3-orange {
+  color: var(--orange-color);
+  font-weight: bolder;
+  font-size: 25px;
+}
+
+.p-form {
+  color: var(--white-color);
+  font-size: 25px;
+  font-weight: lighter;
+}
+
+/* BODY */
+body {
+  background-color: var(--yellow-color);
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  width: auto;
+  padding: 14px 30px;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  background-color: var(--darkgreen-color);
+}
+
+.header-box {
+  display: flex;
+  width: 1080px;
+  padding: 10px 20px;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  padding: 3px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-button {
+  background-color: var(--darkgreen-color);
+  border-color: var(--darkgreen-color);
+  border-radius: 45px;
+}
+
+.logo-button:hover {
+  background-color: var(--red-color);
+}
+
+/* SEARCHBAR */
+.searchbar {
+  display: flex;
+  width: 403px;
+  padding: 10px;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--white-color);
+  border-radius: 35px;
+}
+
+/* HEADER BUTTONS */
+.header-button {
+  display: flex;
+  padding: 10px 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--green-color);
+  border-radius: 35px;
+  border-color: var(--darkgreen-color);
+}
+
+.header-button:hover {
+  background-color: var(--red-color);
+}
+
+.header-button a {
+  text-decoration: none;
+}
+
+/* MAIN */
+main {
+  display: flex;
+  justify-content: center;
+}
+
+/* BOOKING FORM */
+.booking-form {
+  display: flex;
+  width: 1208px;
+  padding: 50px;
+  flex-direction: column;
+  align-items: stretch;
+  background-color: var(--darkgreen-color);
+  margin: 50px;
+  border-radius: 15px;
+}
+
+/* FORM HEAD */
+.form-head {
+  display: flex;
+  min-height: 182px;
+  padding: 10px 50px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.p-form {
+  line-height: 1.5;
+}
+
+/* FORM FIELDS */
+.booking-field {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.booking-div {
+  display: flex;
+  width: 100%;
+  padding: 10px 21px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.multi-input {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* LABELS */
+label {
+  color: var(--orange-color);
+  font-size: 25px;
+  font-weight: bolder;
+}
+
+/* INPUTS */
+input,
+select,
+textarea {
+  display: flex;
+  width: 100%;
+  min-height: 49px;
+  padding: 10px;
+  align-items: center;
+  border-radius: 15px;
+  border: 1px solid var(--green-color);
+  background-color: var(--white-color);
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+  font-size: 16px;
+}
+
+select {
+  cursor: pointer;
+}
+
+textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  accent-color: var(--check-color);
+  cursor: pointer;
+}
+
+/* TERMS AND CONDITIONS */
+.terms-section {
+  display: flex;
+  padding: 20px;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.interest-row {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}
+
+.terms-label {
+  color: var(--white-color);
+  font-size: 18px;
+}
+
+/* SUBMIT BUTTON */
+.booking-submit {
+  display: flex;
+  justify-content: center;
+  padding: 25px;
+}
+
+.terms-button {
+  display: flex;
+  width: 274px;
+  min-height: 75px;
+  padding: 15px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50px;
+  background-color: var(--orange-color);
+  cursor: pointer;
+}
+
+.terms-button:hover {
+  background-color: var(--red-color);
+}
+
+.submit {
+  font-weight: bolder;
+  font-size: 25px;
+  color: var(--white-color);
+}
+
+/* FOOTER */
+.footer-text {
+  color: var(--white-color);
+  font-weight: lighter;
+}
+
+.footer {
+  display: flex;
+  width: auto;
+  padding: 20px 110px;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--darkgreen-color);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1000px) {
+  .header {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .header-box {
+    width: 100%;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .booking-form {
+    width: 90%;
+    padding: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .booking-form {
+    width: 95%;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .form-head {
+    padding: 10px;
+  }
+
+  .h2-orange {
+    font-size: 30px;
+  }
+
+  .p-form {
+    font-size: 17px;
+  }
+
+  .multi-input {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .booking-div {
+    padding: 10px 5px;
+  }
+
+  label {
+    font-size: 20px;
+  }
+
+  .terms-label {
+    font-size: 15px;
+  }
+
+  .footer {
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .searchbar {
+    width: 100%;
+  }
+}
