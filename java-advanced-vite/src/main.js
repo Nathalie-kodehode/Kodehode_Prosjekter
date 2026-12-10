@@ -2,9 +2,6 @@
 import './style.css';
 import axios from 'axios';
 
-//Fruityvice API
-const fruityLink = "/fruityvice";
-
 //The App
 const app = document.querySelector(`#app`)
 
