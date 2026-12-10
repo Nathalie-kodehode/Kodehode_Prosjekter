@@ -5,6 +5,7 @@
   --button-color: #ff7f50;
   --black-color: #000000;
   --white-color: #ffffff;
+  --error-color: #c10534;
 }
 
 /* Font Styling */
@@ -35,6 +36,11 @@ p {
   border: 2px solid red;
 }
 
+.errorMessage {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: var(--error-color);
+}
+
 /* Global Styling */
 * {
   margin: 0;
@@ -46,13 +52,6 @@ body {
   background-color: var(--primary-color);
   flex-direction: column;
 }
-
-/* header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-} */
 
 /* API Info styling */
 .infoCards {
@@ -73,22 +72,28 @@ div {
   padding: 10px;
 }
 
-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 10px;
-  background-color: var(--button-color);
-  color: var(--black-color);
-}
-
 input {
   display: flex;
   justify-content: flex-start;
   align-items: center;
   padding: 10px;
+  margin-top: 30px;
   border: 2px solid var(--secondary-color);
   border-radius: 10px;
   background-color: var(--white-color);
   color: var(--black-color);
 }
+
+button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  margin: 15px;
+  border-radius: 10px;
+  box-shadow: 2px 2px var(--black-color);
+  background-color: var(--button-color);
+  color: var(--black-color);
+}
+
+

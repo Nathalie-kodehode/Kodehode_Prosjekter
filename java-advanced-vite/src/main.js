@@ -3,7 +3,7 @@ import './style.css';
 import axios from 'axios';
 
 //Fruityvice API
-const fruityLink = "https://www.fruityvice.com/#1"
+const fruityLink = "/fruityvice";
 
 //The App
 const app = document.querySelector(`#app`)
@@ -22,6 +22,10 @@ const input = document.createElement("input")
 input.placeholder = "Enter a fruit's name..."
 app.append(input);
 
+const button = document.createElement("button")
+button.textContent = "Search Fruit"
+app.append(button);
+
 //The Results
 const results = document.createElement("div")
 app.append(results);
@@ -31,7 +35,7 @@ export async function getFruityAPI(name) {
   try {
     results.innerHTML = "Loading in fruits...";
 
-    const response = await axios.get(`${fruityLink}/${name}`);
+    const response = await axios.get(`${encodeURIComponent(name)}`);
 
     createInfoCards(response.data)
 
@@ -39,6 +43,7 @@ export async function getFruityAPI(name) {
   results.innerHTML = "";
 
   const errorMessage = document.createElement("p");
+  errorMessage.classList.add("errorMessage");
   errorMessage.textContent = "Sorry, cannot find that fruit.";
 
   results.append(errorMessage);
@@ -50,7 +55,7 @@ function createInfoCards(fruit) {
   results.innerHTML = "";
 
 const card = document.createElement("div");
-card.classList.add("InfoCards");
+card.classList.add(".infoCards");
 
 const h3 = document.createElement("h3")
 h3.textContent = fruit.name;
@@ -65,19 +70,25 @@ const genus = document.createElement("p")
 genus.textContent = "Genus: " + fruit.genus;
 
 const calories = document.createElement("p")
-calories.textContent = "Calories: " + fruit.nutrition.calories;
+calories.textContent = "Calories: " + fruit.nutritions.calories;
 
 card.append(h3, family, order, genus, calories);
-results.append(data);
+results.append(card);
 }
 
+//The "Search Fruit" Button
+button.addEventListener("click", () => {
+const fruitName = input.value.trim();
 
+if (fruitName) {
+  getFruityAPI(fruitName);
+}
+}
+);
 
-
-
-
-
-//async function displayFruit (params = id, name, family, calories)
-//if name = fruit in array, display the fruits data from the parameters
-//if not, display error message
-//also need to add input and submit button, that are linked to this function, and appended to the document 
+//Search with the Enter Key
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    button.click();
+  }
+});
