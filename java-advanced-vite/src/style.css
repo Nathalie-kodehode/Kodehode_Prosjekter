@@ -72,7 +72,6 @@ p {
 
 body {
   background-color: var(--primary-color);
-  flex-direction: column;
 }
 
 /* API Info styling */
