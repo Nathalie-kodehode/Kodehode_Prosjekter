@@ -30,6 +30,12 @@ h3 {
   border: 2px solid red;
 }
 
+h4 {
+  color: var(--black-color);
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  border: 2px solid red;
+}
+
 p {
   color: var(--black-color);
   font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;

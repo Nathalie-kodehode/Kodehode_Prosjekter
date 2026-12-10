@@ -35,11 +35,15 @@ export async function getFruityAPI(name) {
   try {
     results.innerHTML = "Loading in fruits...";
 
-    const response = await axios.get(`${encodeURIComponent(name)}`);
+    const response = await axios.get(`${fruityLink}/${encodeURIComponent(name.toLowerCase())}`);
 
     createInfoCards(response.data)
 
   } catch (error) {
+  console.error("Error:", error);
+  console.error("Response:", error.response?.data);
+  console.error("Status:", error.response?.status);
+
   results.innerHTML = "";
 
   const errorMessage = document.createElement("p");
@@ -55,20 +59,24 @@ function createInfoCards(fruit) {
   results.innerHTML = "";
 
 const card = document.createElement("div");
-card.classList.add(".infoCards");
+card.classList.add("infoCards");
 
 const h3 = document.createElement("h3")
 h3.textContent = fruit.name;
 
+//Family
 const family = document.createElement("p")
 family.textContent = "Family: " + fruit.family;
 
+//Order
 const order = document.createElement("p")
 order.textContent = "Order: " + fruit.order;
 
+//Genus
 const genus = document.createElement("p")
 genus.textContent = "Genus: " + fruit.genus;
 
+//Calories
 const calories = document.createElement("p")
 calories.textContent = "Calories: " + fruit.nutritions.calories;
 
