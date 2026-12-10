@@ -33,7 +33,13 @@ app.append(results);
 //Getting the fruits from Fruityvice API
 export async function getFruityAPI(name) {
   try {
-    results.innerHTML = "Loading in fruits...";
+
+const loadingMessage = document.createElement("p");
+loadingMessage.classList.add("loadingMessage");
+loadingMessage.textContent = "Loading in fruits...";
+
+results.innerHTML = "";
+results.append(loadingMessage);
 
     const response = await axios.get(`${fruityLink}/${encodeURIComponent(name.toLowerCase())}`);
 
@@ -65,27 +71,39 @@ const h3 = document.createElement("h3")
 h3.textContent = fruit.name;
 
 //Family
-const family = document.createElement("p")
-family.textContent = "Family: " + fruit.family;
+const familyTitle = document.createElement("h4");
+familyTitle.textContent = "Family:";
+const family = document.createElement("p");
+family.textContent = fruit.family;
 
 //Order
-const order = document.createElement("p")
-order.textContent = "Order: " + fruit.order;
+const orderTitle = document.createElement("h4");
+orderTitle.textContent = "Order:"
+const order = document.createElement("p");
+order.textContent = fruit.order;
 
 //Genus
-const genus = document.createElement("p")
-genus.textContent = "Genus: " + fruit.genus;
+const genusTitle = document.createElement("h4")
+genusTitle.textContent = "Genus:";
+const genus = document.createElement("p");
+genus.textContent = fruit.genus;
 
 //Calories
-const calories = document.createElement("p")
-calories.textContent = "Calories: " + fruit.nutritions.calories;
+const caloriesTitle = document.createElement("h4");
+caloriesTitle.textContent = "Calories:";
+const calories = document.createElement("p");
+calories.textContent = fruit.nutritions.calories;
 
-card.append(h3, family, order, genus, calories);
+card.append(h3, familyTitle, family, orderTitle, order, genusTitle, genus, caloriesTitle, calories);
 results.append(card);
 }
 
 //The "Search Fruit" Button
 button.addEventListener("click", () => {
+  button.classList.remove("button-animation");
+  void button.offsetWidth;
+  button.classList.add("button-animation");
+
 const fruitName = input.value.trim();
 
 if (fruitName) {
